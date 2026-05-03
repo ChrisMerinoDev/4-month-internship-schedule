@@ -3,9 +3,9 @@ import { MapPin } from 'lucide-react';
 import { formatTime12h } from '../../utils/timeUtils.js';
 
 const WORKOUT_TYPE_STYLE = {
-  gym:  { color: 'text-orange-400', bg: 'bg-orange-500/10', border: 'border-orange-500/30', label: 'Gym session' },
-  home: { color: 'text-purple-400', bg: 'bg-purple-500/10', border: 'border-purple-500/30', label: 'Home' },
-  rest: { color: 'text-zinc-500',   bg: 'bg-zinc-800/50',   border: 'border-zinc-800',      label: 'Recovery' },
+  gym:  { color: 'text-rose-300',   bg: 'bg-rose-500/10',   border: 'border-rose-500/30',   label: 'Gym session' },
+  home: { color: 'text-violet-300', bg: 'bg-violet-500/10', border: 'border-violet-500/30', label: 'Home' },
+  rest: { color: 'text-zinc-400',   bg: 'bg-white/5',       border: 'border-white/10',      label: 'Recovery' },
 };
 
 export const WorkoutDayCard = ({ day, workout, isToday }) => {
@@ -13,37 +13,40 @@ export const WorkoutDayCard = ({ day, workout, isToday }) => {
 
   return (
     <div
-      className={`rounded-xl p-5 ${style.bg} border ${
-        isToday ? 'border-blue-500/40 ring-1 ring-blue-500/20' : style.border
+      className={`relative rounded-xl p-5 ${style.bg} border overflow-hidden ${
+        isToday ? 'border-brand-500/50 ring-1 ring-brand-500/30 shadow-glow-brand' : style.border
       }`}
     >
-      <div className="flex items-start justify-between mb-3">
+      {isToday && (
+        <div className="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-brand-500/15 blur-3xl" />
+      )}
+      <div className="relative flex items-start justify-between mb-3">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-white font-medium text-lg">{day}</span>
+            <span className="text-white font-semibold text-lg tracking-tight">{day}</span>
             {isToday && (
-              <span className="text-xs bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded-full font-medium">
+              <span className="text-[10px] bg-brand-500/20 text-brand-200 border border-brand-500/30 px-2 py-0.5 rounded-full font-semibold uppercase tracking-[0.15em]">
                 Today
               </span>
             )}
           </div>
-          <div className={`text-xs font-medium uppercase tracking-wider ${style.color}`}>
+          <div className={`text-[11px] font-semibold uppercase tracking-[0.18em] ${style.color}`}>
             {style.label}
           </div>
         </div>
-        <div className="text-right text-zinc-500 text-sm font-mono">
+        <div className="text-right text-zinc-400 text-sm font-mono">
           {formatTime12h(workout.time)}
         </div>
       </div>
 
-      <h3 className="text-white font-medium mb-1">{workout.title}</h3>
-      <div className="text-zinc-500 text-xs mb-3 flex items-center gap-1.5">
+      <h3 className="relative text-white font-semibold mb-1 tracking-tight">{workout.title}</h3>
+      <div className="relative text-zinc-500 text-xs mb-3 flex items-center gap-1.5">
         <MapPin size={12} strokeWidth={1.75} /> {workout.location}
       </div>
-      <p className="text-zinc-300 text-sm mb-4">{workout.description}</p>
+      <p className="relative text-zinc-300 text-sm mb-4">{workout.description}</p>
 
       {workout.exercises.length > 0 && (
-        <div className="space-y-2 pt-3 border-t border-zinc-800">
+        <div className="relative space-y-2 pt-3 border-t border-white/10">
           {workout.exercises.map((ex, i) => (
             <div key={i} className="flex items-center justify-between text-sm">
               <span className="text-zinc-300">{ex.name}</span>

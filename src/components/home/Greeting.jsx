@@ -10,8 +10,10 @@ export const Greeting = ({ now }) => {
 
   return (
     <div className="mb-8">
-      <div className="text-zinc-500 text-sm mb-1">{greeting},</div>
-      <h1 className="text-4xl font-medium text-white mb-3">Chris</h1>
+      <div className="text-zinc-500 text-sm mb-1 tracking-wide">{greeting},</div>
+      <h1 className="text-5xl font-semibold mb-3 tracking-tight">
+        <span className="brand-text">Chris</span>
+      </h1>
       <p className="text-zinc-400 text-lg">
         Ready to become the best version of yourself?
       </p>

@@ -6,16 +6,16 @@ import React from 'react';
 export const WorkoutsStatsBar = () => {
   return (
     <div className="grid grid-cols-2 gap-4 mb-6">
-      <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-4">
-        <div className="text-zinc-500 text-xs uppercase tracking-wider mb-2">
+      <div className="glass-card glass-card-hover rounded-xl p-4 transition-all">
+        <div className="text-zinc-500 text-[11px] font-semibold uppercase tracking-[0.18em] mb-2">
           Weekly volume
         </div>
-        <div className="text-2xl font-medium text-white">~3.5h gym</div>
+        <div className="text-2xl font-semibold text-white tracking-tight">~3.5h gym</div>
         <div className="text-zinc-500 text-sm">+ ~75 min daily home movement</div>
       </div>
-      <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-4">
-        <div className="text-zinc-500 text-xs uppercase tracking-wider mb-2">Goal</div>
-        <div className="text-2xl font-medium text-white">2–4 lbs muscle</div>
+      <div className="glass-card glass-card-hover rounded-xl p-4 transition-all">
+        <div className="text-zinc-500 text-[11px] font-semibold uppercase tracking-[0.18em] mb-2">Goal</div>
+        <div className="text-2xl font-semibold text-white tracking-tight">2–4 lbs muscle</div>
         <div className="text-zinc-500 text-sm">over 4 months</div>
       </div>
     </div>

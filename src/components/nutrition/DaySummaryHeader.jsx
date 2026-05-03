@@ -6,18 +6,18 @@ import { DAYS_OF_WEEK } from '../../data/constants.js';
  */
 export const DaySummaryHeader = ({ selectedDay, plan, totalCals }) => {
   return (
-    <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-4 mb-5 flex items-center justify-between">
+    <div className="glass-card rounded-xl p-4 mb-5 flex items-center justify-between">
       <div>
-        <div className="text-zinc-500 text-xs uppercase tracking-wider mb-1">
+        <div className="text-emerald-300/80 text-[11px] font-semibold uppercase tracking-[0.18em] mb-1">
           {plan.label}
         </div>
-        <div className="text-white font-medium">{DAYS_OF_WEEK[selectedDay]}</div>
+        <div className="text-white font-semibold tracking-tight">{DAYS_OF_WEEK[selectedDay]}</div>
       </div>
       <div className="text-right">
-        <div className="text-2xl font-medium text-white">
+        <div className="text-3xl font-semibold text-white tracking-tight font-mono">
           {totalCals.toLocaleString()}
         </div>
-        <div className="text-zinc-500 text-xs">total cal</div>
+        <div className="text-zinc-500 text-[10px] uppercase tracking-[0.18em]">total cal</div>
       </div>
     </div>
   );

@@ -6,11 +6,11 @@ import React from 'react';
  */
 export const LocalTimeCard = ({ now }) => {
   return (
-    <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-4">
-      <div className="text-zinc-500 text-xs uppercase tracking-wider mb-2">
+    <div className="glass-card glass-card-hover rounded-xl p-4 transition-all">
+      <div className="text-zinc-500 text-[11px] font-semibold uppercase tracking-[0.18em] mb-2">
         Local time
       </div>
-      <div className="text-white font-mono text-xl">
+      <div className="text-white font-mono text-2xl tracking-tight">
         {now.toLocaleTimeString('en-US', {
           hour: 'numeric',
           minute: '2-digit',

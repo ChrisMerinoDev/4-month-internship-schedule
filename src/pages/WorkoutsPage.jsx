@@ -18,7 +18,9 @@ export const WorkoutsPage = ({ now }) => {
   return (
     <div className="max-w-4xl">
       <div className="mb-6">
-        <h1 className="text-3xl font-medium text-white mb-2">Workouts</h1>
+        <h1 className="text-4xl font-semibold mb-2 tracking-tight">
+          <span className="brand-text">Workouts</span>
+        </h1>
         <p className="text-zinc-400">
           3 gym sessions · 4 home sessions · Recovery built in
         </p>

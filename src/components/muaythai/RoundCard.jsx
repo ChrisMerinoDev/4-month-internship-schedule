@@ -1,36 +1,36 @@
 import React from 'react';
 
 const INTENSITY_COLORS = {
-  'Low':                       'bg-zinc-800 text-zinc-400',
-  'Low-medium':                'bg-blue-500/10 text-blue-400',
-  'Medium':                    'bg-blue-500/20 text-blue-300',
-  'Medium-high':               'bg-amber-500/20 text-amber-300',
-  'High':                      'bg-orange-500/20 text-orange-300',
-  'High effort, low pace':     'bg-orange-500/20 text-orange-300',
-  'High effort, medium pace':  'bg-orange-500/20 text-orange-300',
-  'Medium pace, sharp':        'bg-amber-500/20 text-amber-300',
-  'High pace, controlled':     'bg-orange-500/20 text-orange-300',
-  'High pace':                 'bg-orange-500/20 text-orange-300',
-  'Mixed':                     'bg-purple-500/20 text-purple-300',
-  'Very high':                 'bg-red-500/20 text-red-300',
+  'Low':                       'bg-white/5 text-zinc-400 border border-white/10',
+  'Low-medium':                'bg-sky-500/10 text-sky-300 border border-sky-500/30',
+  'Medium':                    'bg-sky-500/15 text-sky-200 border border-sky-500/30',
+  'Medium-high':               'bg-amber-500/15 text-amber-200 border border-amber-500/30',
+  'High':                      'bg-rose-500/15 text-rose-200 border border-rose-500/30',
+  'High effort, low pace':     'bg-rose-500/15 text-rose-200 border border-rose-500/30',
+  'High effort, medium pace':  'bg-rose-500/15 text-rose-200 border border-rose-500/30',
+  'Medium pace, sharp':        'bg-amber-500/15 text-amber-200 border border-amber-500/30',
+  'High pace, controlled':     'bg-rose-500/15 text-rose-200 border border-rose-500/30',
+  'High pace':                 'bg-rose-500/15 text-rose-200 border border-rose-500/30',
+  'Mixed':                     'bg-violet-500/15 text-violet-200 border border-violet-500/30',
+  'Very high':                 'bg-red-500/20 text-red-200 border border-red-500/40',
 };
 
 export const RoundCard = ({ round }) => {
-  const intensityClass = INTENSITY_COLORS[round.intensity] || 'bg-zinc-800 text-zinc-400';
+  const intensityClass = INTENSITY_COLORS[round.intensity] || 'bg-white/5 text-zinc-400 border border-white/10';
 
   return (
-    <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
+    <div className="glass-card glass-card-hover rounded-xl p-5 transition-all">
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/30 flex items-center justify-center text-orange-400 font-medium">
+          <div className="w-11 h-11 rounded-lg bg-gradient-to-br from-rose-500/20 to-fuchsia-500/10 border border-rose-500/30 flex items-center justify-center text-rose-200 font-semibold tracking-tight">
             R{round.num}
           </div>
           <div>
-            <h4 className="text-white font-medium">{round.focus}</h4>
-            <div className="text-zinc-500 text-xs mt-0.5">3 minutes · 60 sec rest after</div>
+            <h4 className="text-white font-semibold tracking-tight">{round.focus}</h4>
+            <div className="text-zinc-500 text-xs mt-0.5 font-mono">3 min · 60s rest after</div>
           </div>
         </div>
-        <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${intensityClass}`}>
+        <span className={`text-[10px] font-semibold uppercase tracking-[0.15em] px-2.5 py-1 rounded-full ${intensityClass}`}>
           {round.intensity}
         </span>
       </div>

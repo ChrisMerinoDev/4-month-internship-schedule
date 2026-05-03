@@ -9,9 +9,9 @@ import { formatTime12h, isCurrentBlock, isPastBlock } from '../../utils/timeUtil
  */
 export const TodayTimeline = ({ schedule, now }) => {
   return (
-    <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
-      <h3 className="text-white font-medium mb-4 flex items-center gap-2">
-        <Calendar size={18} strokeWidth={1.75} />
+    <div className="glass-card rounded-2xl p-6">
+      <h3 className="text-white font-semibold mb-4 flex items-center gap-2 tracking-tight">
+        <Calendar size={18} strokeWidth={1.75} className="text-brand-300" />
         Today's timeline
       </h3>
       <div className="space-y-1">
@@ -35,7 +35,7 @@ const TimelineRow = ({ block, now }) => {
           ? `${style.bg} ${style.border} border`
           : isPast
           ? 'opacity-40'
-          : 'hover:bg-zinc-800/50'
+          : 'hover:bg-white/5'
       }`}
     >
       <div className="text-xs font-mono text-zinc-500 w-24 flex-shrink-0">
@@ -48,7 +48,7 @@ const TimelineRow = ({ block, now }) => {
         {block.title}
       </div>
       {isCurrent && (
-        <span className={`text-xs font-medium ${style.text}`}>Now</span>
+        <span className={`text-[10px] font-semibold uppercase tracking-[0.18em] ${style.text}`}>Now</span>
       )}
     </div>
   );

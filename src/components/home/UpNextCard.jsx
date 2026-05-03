@@ -8,15 +8,17 @@ export const UpNextCard = ({ activity }) => {
   const style = getTypeStyle(activity.type);
 
   return (
-    <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-4">
-      <div className="text-zinc-500 text-xs uppercase tracking-wider mb-2">Up next</div>
+    <div className="glass-card glass-card-hover rounded-xl p-4 transition-all">
+      <div className="text-zinc-500 text-[11px] font-semibold uppercase tracking-[0.18em] mb-2">
+        Up next
+      </div>
       <div className="flex items-center gap-3">
-        <div className={style.text}>
-          <ActivityIcon name={activity.icon} size={20} />
+        <div className={`${style.text} ${style.bg} w-9 h-9 rounded-lg flex items-center justify-center border ${style.border}`}>
+          <ActivityIcon name={activity.icon} size={18} />
         </div>
-        <div className="flex-1">
-          <div className="text-white font-medium">{activity.title}</div>
-          <div className="text-zinc-500 text-sm">{formatTime12h(activity.time)}</div>
+        <div className="flex-1 min-w-0">
+          <div className="text-white font-medium truncate">{activity.title}</div>
+          <div className="text-zinc-500 text-sm font-mono">{formatTime12h(activity.time)}</div>
         </div>
       </div>
     </div>

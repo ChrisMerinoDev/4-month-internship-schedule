@@ -22,25 +22,28 @@ export const BlockProgress = ({ currentWeek }) => {
         return (
           <div
             key={block.num}
-            className={`rounded-lg p-3 border ${
+            className={`relative rounded-lg p-3 border overflow-hidden ${
               isCurrent
-                ? 'bg-orange-500/10 border-orange-500/40'
+                ? 'bg-gradient-to-br from-rose-500/15 to-fuchsia-500/5 border-rose-500/40'
                 : isPast
-                ? 'bg-zinc-900 border-zinc-800 opacity-60'
-                : 'bg-zinc-900 border-zinc-800'
+                ? 'glass-card opacity-50'
+                : 'glass-card'
             }`}
           >
+            {isCurrent && (
+              <div className="pointer-events-none absolute -top-8 -right-8 w-24 h-24 rounded-full bg-rose-500/20 blur-2xl" />
+            )}
             <div
-              className={`text-xs uppercase tracking-wider mb-1 ${
-                isCurrent ? 'text-orange-400' : 'text-zinc-500'
+              className={`relative text-[10px] font-semibold uppercase tracking-[0.18em] mb-1 ${
+                isCurrent ? 'text-rose-300' : 'text-zinc-500'
               }`}
             >
               Block {block.num}
             </div>
-            <div className={`font-medium text-sm ${isCurrent ? 'text-white' : 'text-zinc-300'}`}>
+            <div className={`relative font-semibold text-sm tracking-tight ${isCurrent ? 'text-white' : 'text-zinc-300'}`}>
               {block.name}
             </div>
-            <div className="text-zinc-500 text-xs mt-1">Weeks {block.weeks}</div>
+            <div className="relative text-zinc-500 text-xs mt-1 font-mono">Weeks {block.weeks}</div>
           </div>
         );
       })}

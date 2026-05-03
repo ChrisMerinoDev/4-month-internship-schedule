@@ -23,7 +23,7 @@ function App() {
 	const mealsForToday = NUTRITION_PLAN[getDayPlanType(todayIndex)].meals;
 
 	return (
-		<div className="flex h-screen bg-black">
+		<div className="flex h-screen bg-transparent">
 			<Sidebar currentPage={currentPage} onNavigate={setCurrentPage} />
 			<main className="flex-1 overflow-y-auto p-10">
 				{currentPage === "home" && (

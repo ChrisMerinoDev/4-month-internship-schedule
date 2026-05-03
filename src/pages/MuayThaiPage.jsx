@@ -19,7 +19,9 @@ export const MuayThaiPage = ({ now }) => {
   return (
     <div className="max-w-4xl">
       <div className="mb-6">
-        <h1 className="text-3xl font-medium text-white mb-2">Muay Thai program</h1>
+        <h1 className="text-4xl font-semibold mb-2 tracking-tight">
+          <span className="brand-text">Muay Thai program</span>
+        </h1>
         <p className="text-zinc-400">
           16-week progressive bag training · 6 rounds × 3 min · Saturday 9–10am, before lifting
         </p>
