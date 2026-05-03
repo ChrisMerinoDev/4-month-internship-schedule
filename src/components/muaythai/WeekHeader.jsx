@@ -5,7 +5,7 @@ import React from 'react';
  */
 export const WeekHeader = ({ week, isCurrent }) => {
   return (
-    <div className="relative bg-gradient-to-br from-rose-500/15 via-fuchsia-500/8 to-transparent border border-rose-500/30 rounded-2xl p-6 mb-6 overflow-hidden">
+    <div className="relative bg-gradient-to-br from-rose-500/15 via-fuchsia-500/8 to-transparent border border-rose-500/30 rounded-2xl p-5 sm:p-6 mb-6 overflow-hidden">
       <div className="pointer-events-none absolute -top-16 -right-16 w-64 h-64 rounded-full bg-rose-500/15 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-16 -left-16 w-64 h-64 rounded-full bg-fuchsia-500/10 blur-3xl" />
 
@@ -21,7 +21,7 @@ export const WeekHeader = ({ week, isCurrent }) => {
               </span>
             )}
           </div>
-          <h2 className="text-2xl font-semibold text-white tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
             Week {week.week}: {week.theme}
           </h2>
         </div>

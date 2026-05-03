@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
 import { Sidebar } from "./components/layout/Sidebar.jsx";
+import { MobileTopBar } from "./components/layout/MobileTopBar.jsx";
 import { HomePage } from "./pages/HomePage.jsx";
 import { NutritionPage } from "./pages/NutritionPage.jsx";
 import { WorkoutsPage } from "./pages/WorkoutsPage.jsx";
@@ -16,6 +17,7 @@ import { getDayPlanType } from "./data/constants.js";
  */
 function App() {
 	const [currentPage, setCurrentPage] = useState("home");
+	const [menuOpen, setMenuOpen] = useState(false);
 	const now = useCurrentTime();
 	const todayIndex = now.getDay();
 
@@ -23,20 +25,31 @@ function App() {
 	const mealsForToday = NUTRITION_PLAN[getDayPlanType(todayIndex)].meals;
 
 	return (
-		<div className="flex h-screen bg-transparent">
-			<Sidebar currentPage={currentPage} onNavigate={setCurrentPage} />
-			<main className="flex-1 overflow-y-auto p-10">
-				{currentPage === "home" && (
-					<HomePage
-						now={now}
-						schedule={schedule}
-						mealsForToday={mealsForToday}
-					/>
-				)}
-				{currentPage === "nutrition" && <NutritionPage now={now} />}
-				{currentPage === "workouts" && <WorkoutsPage now={now} />}
-				{currentPage === "muaythai" && <MuayThaiPage now={now} />}
-			</main>
+		<div className="md:flex md:h-screen bg-transparent">
+			<Sidebar
+				currentPage={currentPage}
+				onNavigate={setCurrentPage}
+				isOpen={menuOpen}
+				onClose={() => setMenuOpen(false)}
+			/>
+			<div className="flex-1 flex flex-col min-h-screen md:min-h-0 md:h-screen md:overflow-hidden">
+				<MobileTopBar
+					currentPage={currentPage}
+					onOpenMenu={() => setMenuOpen(true)}
+				/>
+				<main className="flex-1 md:overflow-y-auto px-4 py-6 sm:px-6 md:p-10">
+					{currentPage === "home" && (
+						<HomePage
+							now={now}
+							schedule={schedule}
+							mealsForToday={mealsForToday}
+						/>
+					)}
+					{currentPage === "nutrition" && <NutritionPage now={now} />}
+					{currentPage === "workouts" && <WorkoutsPage now={now} />}
+					{currentPage === "muaythai" && <MuayThaiPage now={now} />}
+				</main>
+			</div>
 		</div>
 	);
 }

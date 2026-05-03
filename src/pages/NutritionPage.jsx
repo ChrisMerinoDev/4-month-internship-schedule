@@ -18,12 +18,12 @@ export const NutritionPage = ({ now }) => {
   const totalCals = plan.meals.reduce((sum, m) => sum + m.calories, 0);
 
   return (
-    <div className="max-w-4xl">
+    <div className="max-w-4xl mx-auto">
       <div className="mb-6">
-        <h1 className="text-4xl font-semibold mb-2 tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-semibold mb-2 tracking-tight">
           <span className="brand-text">Nutrition</span>
         </h1>
-        <p className="text-zinc-400">
+        <p className="text-zinc-400 text-sm sm:text-base">
           Slow lean bulk · ~3,200–3,500 cal/day · 0.9–1g protein per lb bodyweight
         </p>
       </div>

@@ -16,12 +16,12 @@ export const WorkoutsPage = ({ now }) => {
   const orderedDays = [...DAYS_OF_WEEK.slice(1), DAYS_OF_WEEK[0]];
 
   return (
-    <div className="max-w-4xl">
+    <div className="max-w-4xl mx-auto">
       <div className="mb-6">
-        <h1 className="text-4xl font-semibold mb-2 tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-semibold mb-2 tracking-tight">
           <span className="brand-text">Workouts</span>
         </h1>
-        <p className="text-zinc-400">
+        <p className="text-zinc-400 text-sm sm:text-base">
           3 gym sessions · 4 home sessions · Recovery built in
         </p>
       </div>

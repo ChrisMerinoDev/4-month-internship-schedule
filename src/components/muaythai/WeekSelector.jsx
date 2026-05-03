@@ -10,7 +10,7 @@ export const WeekSelector = ({ selectedWeek, onSelect, currentWeek }) => {
       <div className="text-zinc-500 text-[11px] font-semibold uppercase tracking-[0.18em] mb-2">
         Select week
       </div>
-      <div className="grid grid-cols-8 gap-1.5">
+      <div className="grid grid-cols-4 sm:grid-cols-8 gap-1.5">
         {MUAY_THAI_PROGRAM.map((w) => (
           <WeekButton
             key={w.week}

@@ -14,7 +14,7 @@ export const DaySummaryHeader = ({ selectedDay, plan, totalCals }) => {
         <div className="text-white font-semibold tracking-tight">{DAYS_OF_WEEK[selectedDay]}</div>
       </div>
       <div className="text-right">
-        <div className="text-3xl font-semibold text-white tracking-tight font-mono">
+        <div className="text-2xl sm:text-3xl font-semibold text-white tracking-tight font-mono">
           {totalCals.toLocaleString()}
         </div>
         <div className="text-zinc-500 text-[10px] uppercase tracking-[0.18em]">total cal</div>

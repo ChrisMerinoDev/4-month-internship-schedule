@@ -14,7 +14,7 @@ export const DayTabs = ({ selectedDay, onSelect, todayIndex }) => {
           <button
             key={day}
             onClick={() => onSelect(i)}
-            className={`flex-1 py-2 px-3 rounded-lg text-sm font-medium transition-all relative ${
+            className={`flex-1 min-w-0 py-2 px-1 sm:px-3 rounded-lg text-xs sm:text-sm font-medium transition-all relative ${
               active
                 ? 'bg-gradient-to-b from-brand-500/25 to-brand-600/15 text-white border border-brand-500/30 shadow-inner'
                 : 'text-zinc-400 hover:text-white hover:bg-white/5'
